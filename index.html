@@ -133,9 +133,7 @@ body::before{
 .icon-box img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 6px currentColor)}
 .cnode img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 8px currentColor)}
 
-/* ═══════ DETAIL (expandable) ═══════ */
-.detail{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s,padding .3s;padding-top:0}
-.detail.open{max-height:600px;opacity:1;padding-top:12px}
+/* ═══════ DETAIL (expandable) — see WOW section below ═══════ */
 
 /* ═══════ BRANCH PILL ═══════ */
 .pill{padding:6px 24px;border-radius:9999px;font-size:14px;font-weight:900;letter-spacing:.05em;position:relative;overflow:hidden}
@@ -163,6 +161,48 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,11,30,0.85)
 /* ═══════ CONNECTOR LINE ═══════ */
 .conn-v{width:3px;background:linear-gradient(to bottom,var(--cc,var(--amber)),rgba(245,158,11,0.2));border-radius:2px;position:relative}
 .conn-v::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent,rgba(255,255,255,0.15),transparent);animation:flowDown 2s ease-in-out infinite}
+
+/* ═══════ HERO LETTERS ═══════ */
+.hero-letters{display:flex;gap:24px;justify-content:center;margin-bottom:.5rem}
+.hero-letter{
+  font-size:clamp(80px,14vw,160px);font-weight:900;cursor:pointer;
+  transition:all .5s cubic-bezier(.4,0,.2,1);
+  text-shadow:0 0 60px currentColor,0 0 120px currentColor;
+  position:relative;line-height:1;
+}
+.hero-letter:nth-child(1){color:var(--blue)}
+.hero-letter:nth-child(2){color:var(--amber)}
+.hero-letter:nth-child(3){color:var(--accent)}
+.hero-letter:hover{transform:scale(1.15) translateY(-12px);filter:brightness(1.5)}
+.hero-letter.dimmed{opacity:.12;filter:blur(3px);transform:scale(.85)}
+.hero-subtitle{font-size:15px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
+
+/* ═══════ GTD WHEEL ═══════ */
+.gtd-wheel{max-width:380px;margin:0 auto;display:block}
+.gtd-orbit{cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.gtd-orbit:hover{opacity:1!important;filter:drop-shadow(0 0 20px currentColor)}
+
+/* ═══════ CARD BOTTOM LINE ═══════ */
+.gc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue) 20%,var(--cyan) 50%,var(--amber) 80%,transparent);
+  background-size:200% 100%;opacity:0;transition:opacity .3s;
+}
+.gc:hover::after{opacity:1;animation:slideGrad 2s ease-in-out infinite}
+@keyframes slideGrad{0%,100%{background-position:0 0}50%{background-position:200% 0}}
+
+/* ═══════ DETAIL SLIDE ═══════ */
+.detail{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s cubic-bezier(.4,0,.2,1),opacity .5s,padding .4s,transform .4s;padding-top:0;transform:translateY(-8px)}
+.detail.open{max-height:800px;opacity:1;padding-top:16px;transform:translateY(0)}
+
+/* ═══════ ICON BREATHE ═══════ */
+@keyframes breathe{0%,100%{filter:drop-shadow(0 0 6px rgba(59,130,246,.2))}50%{filter:drop-shadow(0 0 14px rgba(59,130,246,.5))}}
+.icon-box img{animation:breathe 3s ease-in-out infinite}
+.icon-box:hover img{animation:none;filter:drop-shadow(0 0 20px rgba(59,130,246,.8))!important}
+
+/* ═══════ PROGRESS COUNTER ═══════ */
+.stat-num{font-size:2.5rem;font-weight:900;line-height:1}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 
 /* ═══════ RESPONSIVE ═══════ */
 @media(max-width:768px){
@@ -194,9 +234,71 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,11,30,0.85)
 <!-- ═══════════════════════════════════════════════════ -->
 <!--                    TYTUŁ                           -->
 <!-- ═══════════════════════════════════════════════════ -->
-<div class="reveal" style="text-align:center;margin-bottom:3rem">
-  <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-bottom:.75rem" class="grad-text">MAPA ZARZĄDZANIA<br>STRUMIENIEM ZADAŃ</h1>
-  <p style="font-size:13px;color:var(--muted);max-width:520px;margin:0 auto">Metodologia GTD pozwala Ci w systematyczny sposób przejąć kontrolę, odprężyć się, skupić i właściwie zaangażować. Oto, jak to działa:</p>
+<div class="reveal" style="text-align:center;margin-bottom:2rem">
+  <!-- HERO LETTERS -->
+  <div class="hero-letters" id="heroLetters">
+    <span class="hero-letter">G</span>
+    <span class="hero-letter">T</span>
+    <span class="hero-letter">D</span>
+  </div>
+  <div class="hero-subtitle">Getting Things Done</div>
+  <h1 style="font-size:1.6rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-bottom:.75rem" class="grad-text">MAPA ZARZĄDZANIA STRUMIENIEM ZADAŃ</h1>
+  <p style="font-size:13px;color:var(--muted);max-width:520px;margin:0 auto 1.5rem">Metodologia GTD pozwala Ci w systematyczny sposób przejąć kontrolę, odprężyć się, skupić i właściwie zaangażować.</p>
+
+  <!-- GTD WHEEL — 5 kroków -->
+  <svg viewBox="0 0 500 500" class="gtd-wheel reveal" id="gtdWheel">
+    <defs>
+      <radialGradient id="g1" cx="50%" cy="50%"><stop offset="0%" stop-color="var(--blue)" stop-opacity=".2"/><stop offset="100%" stop-color="var(--blue)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g2" cx="50%" cy="50%"><stop offset="0%" stop-color="var(--amber)" stop-opacity=".2"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g3" cx="50%" cy="50%"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".2"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g4" cx="50%" cy="50%"><stop offset="0%" stop-color="var(--green)" stop-opacity=".2"/><stop offset="100%" stop-color="var(--green)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g5" cx="50%" cy="50%"><stop offset="0%" stop-color="var(--cyan)" stop-opacity=".2"/><stop offset="100%" stop-color="var(--cyan)" stop-opacity="0"/></radialGradient>
+      <filter id="svgGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <!-- Orbital ring -->
+    <circle cx="250" cy="250" r="160" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="6 4" opacity=".3">
+      <animateTransform attributeName="transform" type="rotate" from="0 250 250" to="360 250 250" dur="60s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Center -->
+    <circle cx="250" cy="250" r="65" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+    <text x="250" y="245" text-anchor="middle" style="font-size:11px;font-weight:800;fill:var(--muted);text-transform:uppercase;letter-spacing:.15em">GTD</text>
+    <text x="250" y="262" text-anchor="middle" style="font-size:9px;fill:rgba(100,116,139,.5)">FLOW</text>
+    <!-- 5 Steps -->
+    <g filter="url(#svgGlow)">
+      <circle cx="250" cy="90" r="48" fill="url(#g1)" stroke="var(--blue)" stroke-width="2" class="gtd-orbit"/>
+      <text x="250" y="86" text-anchor="middle" style="font-size:10px;font-weight:800;fill:var(--blue)">ZBIERAJ</text>
+      <text x="250" y="100" text-anchor="middle" style="font-size:8px;fill:var(--muted)">Capture</text>
+
+      <circle cx="402" cy="198" r="48" fill="url(#g2)" stroke="var(--amber)" stroke-width="2" class="gtd-orbit"/>
+      <text x="402" y="194" text-anchor="middle" style="font-size:10px;font-weight:800;fill:var(--amber)">WYJAŚNIAJ</text>
+      <text x="402" y="208" text-anchor="middle" style="font-size:8px;fill:var(--muted)">Clarify</text>
+
+      <circle cx="344" cy="370" r="48" fill="url(#g3)" stroke="var(--accent)" stroke-width="2" class="gtd-orbit"/>
+      <text x="344" y="366" text-anchor="middle" style="font-size:10px;font-weight:800;fill:var(--accent)">ORGANIZUJ</text>
+      <text x="344" y="380" text-anchor="middle" style="font-size:8px;fill:var(--muted)">Organize</text>
+
+      <circle cx="156" cy="370" r="48" fill="url(#g4)" stroke="var(--green)" stroke-width="2" class="gtd-orbit"/>
+      <text x="156" y="366" text-anchor="middle" style="font-size:10px;font-weight:800;fill:var(--green)">PRZEGLĄDAJ</text>
+      <text x="156" y="380" text-anchor="middle" style="font-size:8px;fill:var(--muted)">Reflect</text>
+
+      <circle cx="98" cy="198" r="48" fill="url(#g5)" stroke="var(--cyan)" stroke-width="2" class="gtd-orbit"/>
+      <text x="98" y="194" text-anchor="middle" style="font-size:10px;font-weight:800;fill:var(--cyan)">DZIAŁAJ</text>
+      <text x="98" y="208" text-anchor="middle" style="font-size:8px;fill:var(--muted)">Engage</text>
+    </g>
+    <!-- Connecting lines -->
+    <line x1="250" y1="138" x2="250" y2="185" stroke="var(--border)" stroke-width="1" opacity=".3"/>
+    <line x1="354" y1="198" x2="315" y2="198" stroke="var(--border)" stroke-width="1" opacity=".3"/>
+    <line x1="344" y1="322" x2="300" y2="280" stroke="var(--border)" stroke-width="1" opacity=".3"/>
+    <line x1="156" y1="322" x2="200" y2="280" stroke="var(--border)" stroke-width="1" opacity=".3"/>
+    <line x1="146" y1="198" x2="185" y2="198" stroke="var(--border)" stroke-width="1" opacity=".3"/>
+  </svg>
+
+  <!-- STATS -->
+  <div class="reveal" style="display:flex;justify-content:center;gap:48px;margin-top:1.5rem">
+    <div style="text-align:center"><div class="stat-num grad-text" data-counter="5">0</div><div class="stat-label">Kroków</div></div>
+    <div style="text-align:center"><div class="stat-num" style="color:var(--amber)" data-counter="6">0</div><div class="stat-label">Horyzontów</div></div>
+    <div style="text-align:center"><div class="stat-num" style="color:var(--green)" data-counter="3">0</div><div class="stat-label">Kryteriów</div></div>
+  </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════ -->
@@ -699,6 +801,50 @@ document.querySelectorAll('.gc').forEach(card=>{
     card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
   });
 });
+
+/* ═══════ HERO LETTERS WOW ═══════ */
+const letters=document.querySelectorAll('.hero-letter');
+const heroBox=document.getElementById('heroLetters');
+if(heroBox){
+  letters.forEach(l=>{
+    l.addEventListener('mouseenter',function(){
+      letters.forEach(o=>o.classList.toggle('dimmed',o!==this));
+    });
+  });
+  heroBox.addEventListener('mouseleave',()=>letters.forEach(l=>l.classList.remove('dimmed')));
+}
+
+/* ═══════ COUNTER ANIMATION ═══════ */
+document.querySelectorAll('[data-counter]').forEach(el=>{
+  const target=parseInt(el.dataset.counter);
+  let done=false;
+  const io2=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting&&!done){
+        done=true;
+        let cur=0;const step=target/(1200/16);
+        const iv=setInterval(()=>{
+          cur+=step;
+          if(cur>=target){el.textContent=target;clearInterval(iv)}
+          else el.textContent=Math.floor(cur);
+        },16);
+        io2.unobserve(el);
+      }
+    });
+  },{threshold:0.5});
+  io2.observe(el);
+});
+
+/* ═══════ SUBTLE 3D PARALLAX ═══════ */
+const main=document.querySelector('main');
+if(main&&window.innerWidth>768){
+  main.style.transition='transform .15s ease-out';
+  document.addEventListener('mousemove',e=>{
+    const x=(e.clientX/window.innerWidth-.5);
+    const y=(e.clientY/window.innerHeight-.5);
+    main.style.transform=`perspective(1600px) rotateY(${x*1.2}deg) rotateX(${-y*1.2}deg)`;
+  });
+}
 
 /* ═══════ PARTICLES ═══════ */
 (function(){
